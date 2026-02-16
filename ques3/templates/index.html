@@ -1,47 +1,135 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Buy Computer Prediction</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy Computer Prediction</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+        h2 {
+            color: #f5576c;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s;
+            background: white;
+            cursor: pointer;
+        }
+        select:focus {
+            outline: none;
+            border-color: #f5576c;
+            box-shadow: 0 0 0 3px rgba(245,87,108,0.1);
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-top: 10px;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(245,87,108,0.3);
+        }
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            text-align: center;
+        }
+        .result h3 {
+            color: white;
+            font-size: 20px;
+        }
+    </style>
 </head>
 <body>
+    <div class="container">
+        <h2>💻 Buy Computer Prediction</h2>
+        <form method="POST">
+            <div class="form-group">
+                <label>Age:</label>
+                <select name="age">
+                    <option value="<=30">≤ 30</option>
+                    <option value="31-40">31-40</option>
+                    <option value=">40">> 40</option>
+                </select>
+            </div>
 
-<h2>ID3 Decision Tree — Buy Computer</h2>
+            <div class="form-group">
+                <label>Income:</label>
+                <select name="income">
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+            </div>
 
-<form method="POST">
+            <div class="form-group">
+                <label>Student:</label>
+                <select name="student">
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
 
-Age:
-<select name="age">
-<option value="<=30"><=30</option>
-<option value="31-40">31-40</option>
-<option value=">40">>40</option>
-</select><br><br>
+            <div class="form-group">
+                <label>Credit Rating:</label>
+                <select name="credit">
+                    <option value="fair">Fair</option>
+                    <option value="excellent">Excellent</option>
+                </select>
+            </div>
 
-Income:
-<select name="income">
-<option value="high">High</option>
-<option value="medium">Medium</option>
-<option value="low">Low</option>
-</select><br><br>
+            <button type="submit">Predict</button>
+        </form>
 
-Student:
-<select name="student">
-<option value="yes">Yes</option>
-<option value="no">No</option>
-</select><br><br>
-
-Credit Rating:
-<select name="credit">
-<option value="fair">Fair</option>
-<option value="excellent">Excellent</option>
-</select><br><br>
-
-<button type="submit">Predict</button>
-
-</form>
-
-{% if result %}
-<h3>Buys Computer: {{ result }}</h3>
-{% endif %}
-
+        {% if result %}
+        <div class="result">
+            <h3>Buys Computer: {{ result }}</h3>
+        </div>
+        {% endif %}
+    </div>
 </body>
 </html>
